@@ -1,0 +1,12 @@
+{
+  "name": "presentation-timetable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "학생 발표 등록 · AI 피드백 시간표",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "bcryptjs": "^2.4.3",
+    "pdf-lib": "^1.17.1"
+  }
+}

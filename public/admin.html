@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>교사 관리 · 발표 시간표</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top admin">
+    <div class="wrap">
+      <h1>교사 관리</h1>
+      <p><a href="/">학생 화면으로 가기</a></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="login" hidden>
+      <form id="loginForm" class="card narrow">
+        <h3>교사 로그인</h3>
+        <label>관리자 비밀번호<input type="password" name="password" required autofocus></label>
+        <button class="primary">로그인</button>
+        <p class="err" id="loginErr"></p>
+      </form>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="bar">
+        <div class="seg" role="tablist">
+          <button class="on" data-tab="dates" role="tab">날짜 관리</button>
+          <button data-tab="status" role="tab">발표 현황</button>
+        </div>
+        <button class="ghost" id="logoutBtn">로그아웃</button>
+      </div>
+
+      <div id="tab-dates">
+        <form id="sessionForm" class="card">
+          <h3>새 발표 날짜 만들기</h3>
+          <div class="grid">
+            <label>제목<input name="title" maxlength="60" placeholder="2학기 말 발표 1일차" required></label>
+            <label>날짜<input name="date" type="date" required></label>
+            <label>교시 수<input name="count" type="number" min="1" max="20" value="6" required></label>
+            <label>첫 교시 시작<input name="start" type="time" value="09:00" required></label>
+            <label>교시당 분<input name="minutes" type="number" min="1" max="180" value="10" required></label>
+            <label>쉬는 시간(분)<input name="gap" type="number" min="0" max="60" value="0" required></label>
+          </div>
+          <p class="hint" id="preview"></p>
+          <button class="primary">날짜 만들기</button>
+          <p class="err" id="sessionErr"></p>
+        </form>
+        <h3 class="sec">만든 날짜</h3>
+        <div id="sessionList" class="list"></div>
+        <details class="danger-zone">
+          <summary>학기 끝난 뒤 전체 삭제</summary>
+          <p>모든 날짜, 발표, PDF 파일이 지워지고 되돌릴 수 없어요. 확인하려면 <b>전체삭제</b>를 입력하세요.</p>
+          <form id="wipeForm" class="inline">
+            <input name="confirm" placeholder="전체삭제" required>
+            <button class="danger">모두 삭제</button>
+          </form>
+        </details>
+      </div>
+
+      <div id="tab-status" hidden>
+        <div id="statusList" class="list"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="sheet"><div id="sheetBody"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script src="/common.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>발표 시간표</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>발표 시간표</h1>
+      <p>빈 칸을 눌러 내 발표를 등록하세요. 자료는 나중에 올려도 돼요.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav id="tabs" class="tabs" aria-label="발표 날짜"></nav>
+    <h2 id="sessionTitle" class="session-title"></h2>
+    <div id="slots" class="slots" aria-live="polite"><p class="empty">불러오는 중...</p></div>
+  </main>
+  <dialog id="sheet"><div id="sheetBody"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
